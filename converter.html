@@ -1,0 +1,21 @@
+<h2>Media Converter</h2>
+
+<form id="f">
+  <input type="file" name="media" required>
+  <button>Convert & Download</button>
+</form>
+
+<script>
+f.onsubmit = async e => {
+  e.preventDefault();
+  const r = await fetch("/convert", {
+    method: "POST",
+    body: new FormData(f)
+  });
+  const b = await r.blob();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(b);
+  a.download = "file";
+  a.click();
+};
+</script>

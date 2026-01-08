@@ -1,0 +1,16 @@
+<h1>👑 Admin Panel</h1>
+<div id="data"></div>
+
+<script>
+fetch("/admin/data",{
+  headers:{ Authorization:localStorage.adminToken }
+})
+.then(r=>r.json())
+.then(d=>{
+  data.innerHTML = `
+    Status: ${d.status}<br>
+    Users: ${d.users}<br>
+    Mode: ${d.mode}
+  `;
+});
+</script>

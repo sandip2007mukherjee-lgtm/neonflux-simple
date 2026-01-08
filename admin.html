@@ -1,0 +1,24 @@
+<h2>Admin Login</h2>
+
+<input id="gmail" placeholder="Admin Gmail">
+<input id="key" placeholder="Site Password">
+<button onclick="login()">Login</button>
+
+<script>
+async function login(){
+  const r = await fetch("/admin/login",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body:JSON.stringify({
+      gmail:gmail.value,
+      siteKey:key.value
+    })
+  });
+
+  if(!r.ok) return alert("Denied");
+
+  const d = await r.json();
+  localStorage.adminToken = d.token;
+  location.href="admin-dashboard.html";
+}
+</script>
